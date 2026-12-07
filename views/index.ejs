@@ -1,18 +1,81 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-<body>
-  <div id="app">
-    <h1>{{ message }}</h1>
-    <button @click="count++">
-      Count: {{ count }}
-    </button>
+<html lang="en">
+  <%- include('partials/head') %>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <body>
+    <%- include('partials/header') %>
+
+    <main>
+      <section class="hero">
+
+<div class="hero-content">
+
+  <span class="hero-label">A SIMPLE BREATHING TOOL</span>
+
+  <h1>Breathe Better,<br>Focus Deeper</h1>
+
+  <p>
+    CoBreath helps you practice slow, nose breathing
+    with light and vibration—anytime, anywhere.
+  </p>
+
+  <div class="hero-buttons">
+    <a href="/product" class="btn-primary">
+      Discover CoBreath
+      <i data-lucide="arrow-right"></i>
+    </a>
+
+    <a href="/product#how-it-works" class="btn-secondary">
+      <i data-lucide="circle-play"></i>
+      Watch How It Works
+    </a>
   </div>
 
-  <script src="/vue/vue.global.js"></script>
-  <script src="/javascripts/main.js"></script>
-</body>
+</div>
+      </section>
+
+
+
+<section class="benefits">
+  <div class="benefit">
+    <div class="benefit-icon">
+      <i data-lucide="wind"></i>
+    </div>
+    <div>
+      <h2>Build Focus</h2>
+      <p>Support attention and concentration.</p>
+    </div>
+  </div>
+
+  <div class="benefit">
+    <div class="benefit-icon">
+      <i data-lucide="heart-pulse"></i>
+    </div>
+    <div>
+      <h2>Feel Calmer</h2>
+      <p>Help manage stress and emotions.</p>
+    </div>
+  </div>
+
+  <div class="benefit">
+    <div class="benefit-icon">
+      <i data-lucide="leaf"></i>
+    </div>
+    <div>
+      <h2>Practice Healthy Breathing</h2>
+      <p>Develop a more natural, relaxed breathing habit.</p>
+    </div>
+  </div>
+</section>
+
+    </main>
+
+    <%- include('partials/footer') %>
+
+    <script>
+  lucide.createIcons();
+    </script>
+
+  </body>
 </html>

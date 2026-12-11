@@ -1,14 +1,223 @@
 <!DOCTYPE html>
 <html lang="en">
-  <%- include('partials/head') %>
 
-  <body>
-    <%- include('partials/header') %>
+<%- include('partials/head') %>
 
-    <main>
-      <h1><%= title %></h1>
-    </main>
+<link rel="stylesheet" href="/stylesheets/contact.css">
 
-    <%- include('partials/footer') %>
-  </body>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<body>
+
+  <%- include('partials/header') %>
+
+  <main class="contact-page">
+
+    <!-- Contact Introduction -->
+
+    <section class="contact-intro">
+
+      <span class="contact-eyebrow">GET IN TOUCH</span>
+
+      <h1>Contact Us</h1>
+
+      <p>
+        Have a question, partnership idea, or program inquiry?<br>
+        We'd love to hear from you.
+      </p>
+
+      <div class="contact-accent"></div>
+
+    </section>
+
+
+    <!-- Contact Form -->
+
+    <section class="contact-form-container">
+
+      <h2>Send a Message</h2>
+
+      <form id="contactForm" method="POST" action="/contact">
+
+        <div class="contact-form-row">
+
+          <div class="contact-field">
+
+            <label for="name">
+              Name <span>*</span>
+            </label>
+
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Your name"
+              autocomplete="name"
+              maxlength="100"
+              required
+            >
+
+          </div>
+
+          <div class="contact-field">
+
+            <label for="email">
+              Email <span>*</span>
+            </label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Your email address"
+              autocomplete="email"
+              maxlength="254"
+              required
+            >
+
+          </div>
+
+        </div>
+
+
+        <div class="contact-field">
+
+          <label for="subject">Subject</label>
+
+          <select id="subject" name="subject">
+
+            <option value="">Select a topic</option>
+
+            <option value="General Inquiry">
+              General Inquiry
+            </option>
+
+            <option value="Product Inquiry">
+              Product Inquiry
+            </option>
+
+            <option value="Education Programs">
+              Education Programs
+            </option>
+
+            <option value="Public Safety Programs">
+              Public Safety Programs
+            </option>
+
+            <option value="Healthcare Programs">
+              Healthcare Programs
+            </option>
+
+            <option value="Partnership Opportunities">
+              Partnership Opportunities
+            </option>
+
+            <option value="Other">Other</option>
+
+          </select>
+
+        </div>
+
+
+        <div class="contact-field">
+
+          <label for="message">
+            Message <span>*</span>
+          </label>
+
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Your message"
+            rows="6"
+            maxlength="3000"
+            required
+          ></textarea>
+
+        </div>
+
+
+        <button type="submit" class="contact-submit">
+
+          Send Message
+
+          <i data-lucide="arrow-right"></i>
+
+        </button>
+
+        <p id="contactStatus"
+           class="contact-status"
+           role="status"
+           aria-live="polite"></p>
+
+      </form>
+
+    </section>
+
+
+    <!-- Partnership Opportunities -->
+
+    <section class="contact-opportunities">
+
+      <div class="contact-opportunity">
+
+        <i data-lucide="leaf"></i>
+
+        <p>
+          Bring CoBreath<br>
+          to Your Organization
+        </p>
+
+      </div>
+
+      <div class="contact-opportunity">
+
+        <i data-lucide="calendar-days"></i>
+
+        <p>
+          Explore<br>
+          Pilot Programs
+        </p>
+
+      </div>
+
+      <div class="contact-opportunity">
+
+        <i data-lucide="handshake"></i>
+
+        <p>
+          Partner for<br>
+          Wellness Impact
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <%- include('partials/footer') %>
+
+
+  <script>
+
+    lucide.createIcons();
+
+    // Temporary preview until backend is connected
+
+    const contactForm = document.getElementById('contactForm');
+
+    contactForm.addEventListener('submit', function(event) {
+
+      event.preventDefault();
+
+      document.getElementById('contactStatus').textContent =
+        'Message submission is not available in this preview.';
+
+    });
+
+  </script>
+
+</body>
+
 </html>

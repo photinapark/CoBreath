@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Admin Login | CoBreath</title>
+
+  <link rel="stylesheet" href="/stylesheets/admin.css">
+</head>
+
+<body class="admin-login-page">
+
+  <main class="admin-login-card">
+
+    <img
+      src="/images/logo.png"
+      alt="CoBreath"
+      class="admin-logo"
+    >
+
+    <h1>Admin Login</h1>
+
+    <p class="admin-subtitle">
+      Sign in to manage your website.
+    </p>
+
+    <form action="/admin/login" method="POST">
+
+      <div class="admin-field">
+
+        <label for="username">Username</label>
+
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="Enter username"
+          autocomplete="username"
+          required
+        >
+
+      </div>
+
+      <div class="admin-field">
+
+        <label for="password">Password</label>
+
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter password"
+          autocomplete="current-password"
+          required
+        >
+
+      </div>
+
+      <button type="submit" class="admin-login-button" disabled>
+        Log In
+      </button>
+
+      <p class="admin-preview-note">
+        Login will be available once authentication is connected.
+      </p>
+
+    </form>
+
+    <a href="/" class="admin-back">
+      Back to Home
+    </a>
+
+  </main>
+
+</body>
+
+</html>

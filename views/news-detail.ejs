@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('partials/head') %>
+
+<link rel="stylesheet" href="/stylesheets/news.css">
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<body>
+
+  <%- include('partials/header') %>
+
+  <main class="news-detail">
+
+    <a href="/news#latest-updates" class="news-back">
+      <i data-lucide="arrow-left"></i>
+      Back to News & Programs
+    </a>
+
+    <article class="news-detail-article">
+
+      <span class="news-detail-category">
+        <%= post.category %>
+      </span>
+
+      <h1><%= post.title %></h1>
+
+      <p class="news-detail-date">
+        <%= post.date %>
+      </p>
+
+      <img class="news-detail-image"
+           src="<%= post.image %>"
+           alt="<%= post.title %>">
+
+      <div class="news-detail-content">
+
+        <p><%= post.content %></p>
+
+      </div>
+
+      <% if (isPreview) { %>
+        <p class="news-preview-note">
+          Sample content for website preview.
+        </p>
+      <% } %>
+
+    </article>
+
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script>
+    lucide.createIcons();
+  </script>
+
+</body>
+
+</html>

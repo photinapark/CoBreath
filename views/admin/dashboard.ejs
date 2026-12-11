@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Admin Dashboard | CoBreath</title>
+
+  <link rel="stylesheet" href="/stylesheets/admin.css">
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+
+<body class="admin-dashboard-page">
+
+  <header class="admin-header">
+
+    <div class="admin-brand">
+      <img src="/images/logo.png" alt="CoBreath">
+      <span>Admin</span>
+    </div>
+
+    <nav class="admin-nav">
+
+      <a href="/" target="_blank" rel="noopener noreferrer">
+        <i data-lucide="external-link"></i>
+        View Website
+      </a>
+
+      <a href="/admin">
+        <i data-lucide="log-out"></i>
+        Back to Login
+      </a>
+
+    </nav>
+
+  </header>
+
+  <main class="admin-dashboard">
+
+    <section class="admin-dashboard-intro">
+
+      <h1>Manage News & Programs</h1>
+
+      <p>Add and manage website updates.</p>
+
+    </section>
+
+    <!-- Create New Update -->
+
+    <section class="admin-panel">
+
+      <h2>Create New Update</h2>
+
+      <form id="updateForm"
+            method="POST"
+            action="/admin/news"
+            enctype="multipart/form-data">
+
+        <div class="admin-form-row">
+
+          <div class="admin-field">
+
+            <label for="date">Date</label>
+
+            <input type="date"
+                   id="date"
+                   name="date"
+                   required>
+
+          </div>
+
+          <div class="admin-field">
+
+            <label for="category">Category</label>
+
+            <select id="category" name="category" required>
+
+              <option value="">Select category</option>
+              <option>Product News</option>
+              <option>Program Update</option>
+              <option>Education</option>
+              <option>Public Safety</option>
+              <option>Healthcare</option>
+              <option>Wellness</option>
+              <option>Community</option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+        <div class="admin-field">
+
+          <label for="title">Title</label>
+
+          <input type="text"
+                 id="title"
+                 name="title"
+                 placeholder="Enter post title"
+                 maxlength="150"
+                 required>
+
+        </div>
+
+        <div class="admin-field">
+
+          <label for="content">Content</label>
+
+          <textarea id="content"
+                    name="content"
+                    rows="6"
+                    maxlength="10000"
+                    placeholder="Write your update here..."
+                    required></textarea>
+
+        </div>
+
+        <div class="admin-field">
+
+          <label for="image">Upload Image</label>
+
+          <div class="admin-upload">
+
+            <i data-lucide="image-plus"></i>
+
+            <p>Choose an image to upload</p>
+
+            <input type="file"
+                   id="image"
+                   name="image"
+                   accept="image/jpeg,image/png">
+
+            <small>JPG or PNG</small>
+
+            <img id="imagePreview"
+                 class="admin-image-preview"
+                 alt="Image preview"
+                 hidden>
+
+          </div>
+
+        </div>
+
+        <div class="admin-form-actions">
+
+          <button type="reset" class="admin-secondary-button">
+            Clear
+          </button>
+
+          <button type="submit"
+                  class="admin-primary-button"
+                  disabled>
+            Publish Update
+          </button>
+
+        </div>
+
+        <p class="admin-preview-note">
+          Publishing will be available once the database is connected.
+        </p>
+
+      </form>
+
+    </section>
+
+    <!-- Existing Updates -->
+
+    <section class="admin-panel">
+
+      <h2>Existing Updates</h2>
+
+      <div class="admin-table-wrapper">
+
+        <table class="admin-table">
+
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <% posts.forEach(post => { %>
+
+              <tr>
+
+                <td><%= post.date %></td>
+
+                <td><%= post.title %></td>
+
+                <td><%= post.category %></td>
+
+                <td class="admin-table-actions">
+
+                  <button type="button"
+                          class="admin-edit"
+                          disabled>
+                    Edit
+                  </button>
+
+                  <button type="button"
+                          class="admin-delete"
+                          disabled>
+                    Delete
+                  </button>
+
+                </td>
+
+              </tr>
+
+            <% }); %>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+
+    lucide.createIcons();
+
+    const imageInput = document.getElementById('image');
+    const imagePreview = document.getElementById('imagePreview');
+    const updateForm = document.getElementById('updateForm');
+
+    let previewUrl;
+
+    function clearPreview() {
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+      }
+
+      imagePreview.removeAttribute('src');
+      imagePreview.hidden = true;
+    }
+
+    imageInput.addEventListener('change', function() {
+
+      clearPreview();
+
+      const file = this.files[0];
+
+      if (file && ['image/jpeg', 'image/png'].includes(file.type)) {
+        previewUrl = URL.createObjectURL(file);
+        imagePreview.src = previewUrl;
+        imagePreview.hidden = false;
+      }
+
+    });
+
+    updateForm.addEventListener('reset', clearPreview);
+
+    updateForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+    });
+
+  </script>
+
+</body>
+
+</html>

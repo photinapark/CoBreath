@@ -1,0 +1,624 @@
+/* ========================================
+   PRODUCT PAGE
+======================================== */
+
+.product-page {
+  background-color: #f7f9fd;
+  color: #0b2b55;
+}
+
+.product-page p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.product-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+.product-label::after {
+  content: "";
+  width: 50px;
+  height: 2px;
+  background-color: #00afe5;
+  border-radius: 3px;
+}
+
+.product-heading {
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 20px;
+}
+
+.product-heading::after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 40px;
+  height: 3px;
+  margin-left: 16px;
+  background-color: #00afe5;
+  border-radius: 3px;
+}
+
+
+/* ========================================
+   PRODUCT HERO
+======================================== */
+
+.product-hero {
+  display: flex;
+  align-items: center;
+  min-height: 420px;
+  padding: 45px 7%;
+  gap: 40px;
+  background: linear-gradient(
+    120deg,
+    #f0f7fa,
+    #e5effc
+  );
+}
+
+.product-hero-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.product-hero-content h1 {
+  font-size: clamp(36px, 4.5vw, 60px);
+  line-height: 1.1;
+  margin: 22px 0 8px;
+}
+
+.product-hero-content h2 {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 27px;
+  margin: 0 0 20px;
+}
+
+.product-hero-content p {
+  max-width: 540px;
+  font-size: 20px;
+}
+
+.product-hero .hero-buttons {
+  flex-wrap: wrap;
+}
+
+.product-hero-image {
+  flex: 1;
+  min-width: 0;
+}
+
+.product-hero-image img {
+  display: block;
+  width: 100%;
+  border-radius: 20px;
+}
+
+
+/* ========================================
+   THE MIRACLE OF 5.5 SECONDS
+======================================== */
+
+.product-exhale {
+  text-align: center;
+  padding: 45px 8% 60px;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.45),
+      rgba(255, 255, 255, 0.25)
+    ),
+    url("/images/breathing-background.png");
+
+  background-size: cover;
+  background-position: center 55%;
+}
+
+.product-exhale h2 {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 42px;
+  margin: 0;
+}
+
+.product-accent {
+  width: 110px;
+  height: 4px;
+  margin: 18px auto;
+  border-radius: 50%;
+  background: linear-gradient(
+    to right,
+    #1670e8,
+    #00afe5
+  );
+}
+
+.product-exhale p {
+  max-width: 700px;
+  margin: auto;
+  font-size: 19px;
+}
+
+
+/* ========================================
+   GUIDED BY LIGHT AND RHYTHM
+======================================== */
+
+.product-guided {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 50px;
+  padding: 45px 7%;
+  scroll-margin-top: 30px;
+}
+
+.product-guided-content p {
+  max-width: 420px;
+}
+
+.product-guided img {
+  display: block;
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 20px;
+}
+
+
+/* ========================================
+   FOCUS, CALM AND WELL-BEING
+======================================== */
+
+.product-moments {
+  padding: 15px 7% 40px;
+}
+
+.product-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  background: linear-gradient(
+    to bottom,
+    #ffffff,
+    #edf3fb
+  );
+
+  border: 1px solid #e1e9f3;
+  border-radius: 18px;
+  overflow: hidden;
+
+  box-shadow: 0 3px 12px rgba(11, 43, 85, 0.05);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(11, 43, 85, 0.09);
+}
+
+.product-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: center;
+}
+
+.product-card-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 22px;
+}
+
+.product-card-content svg {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  color: #00afe5;
+  stroke-width: 1.5;
+}
+
+.product-card-content h3 {
+  font-size: 23px;
+  margin: 0 0 6px;
+}
+
+.product-card-content p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+
+/* ========================================
+   DESIGNED FOR EVERYDAY LIFE
+======================================== */
+
+.product-audience {
+  display: grid;
+  grid-template-columns: 0.85fr 1.65fr;
+  align-items: center;
+  gap: 30px;
+  margin: 0 4%;
+  padding: 35px 4%;
+
+  background: linear-gradient(
+    120deg,
+    #edf5fc,
+    #dcebf9
+  );
+
+  border-radius: 20px;
+}
+
+.product-audience-intro {
+  padding-right: 25px;
+  border-right: 1px solid #bcd6f0;
+}
+
+.product-audience-intro h2 {
+  font-size: 34px;
+  line-height: 1.15;
+  margin: 16px 0 14px;
+}
+
+.product-audience-intro p {
+  font-size: 16px;
+}
+
+.product-audience-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.product-audience-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  min-height: 190px;
+  padding: 24px 14px;
+
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+
+  box-shadow: 0 3px 10px rgba(11, 43, 85, 0.04);
+
+  transition: transform 0.25s ease;
+}
+
+.product-audience-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-audience-card svg {
+  width: 42px;
+  height: 42px;
+  color: #1670e8;
+  stroke-width: 1.5;
+  margin-bottom: 14px;
+}
+
+.product-audience-card h3 {
+  font-size: 19px;
+  margin: 0 0 10px;
+}
+
+.product-audience-card p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+
+/* ========================================
+   BRAND PHILOSOPHY
+======================================== */
+
+.product-philosophy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 45px 10% 25px;
+}
+
+.product-philosophy-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 85px;
+  height: 85px;
+
+  background-color: #e8f1fc;
+  color: #00afe5;
+  border-radius: 50%;
+}
+
+.product-philosophy-icon svg {
+  width: 46px;
+  height: 46px;
+  stroke-width: 1.5;
+}
+
+.product-philosophy-content {
+  max-width: 750px;
+  padding-left: 30px;
+  border-left: 1px solid #bcd6f0;
+}
+
+.product-philosophy-content h2 {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 30px;
+  margin: 0 0 10px;
+}
+
+.product-philosophy-content p {
+  font-size: 16px;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1024px) {
+
+  .product-hero {
+    padding: 35px 5%;
+    gap: 25px;
+  }
+
+  .product-hero-content h2 {
+    font-size: 23px;
+  }
+
+  .product-hero-content p {
+    font-size: 18px;
+  }
+
+  .product-heading {
+    font-size: 30px;
+  }
+
+  .product-guided {
+    gap: 30px;
+  }
+
+  .product-card-content {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .product-audience {
+    grid-template-columns: 1fr;
+  }
+
+  .product-audience-intro {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .product-audience-intro h2 br {
+    display: none;
+  }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+  .product-page p {
+    font-size: 16px;
+  }
+
+  .product-hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 25px 6% 35px;
+    gap: 25px;
+    min-height: auto;
+  }
+
+  .product-hero-content,
+  .product-hero-image {
+    width: 100%;
+  }
+
+  .product-label {
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  .product-label::after {
+    width: 30px;
+  }
+
+  .product-hero-content h1 {
+    font-size: 38px;
+    margin-top: 15px;
+  }
+
+  .product-hero-content h2 {
+    font-size: 22px;
+  }
+
+  .product-hero-content p {
+    margin: auto;
+  }
+
+  .product-hero .hero-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .product-hero .hero-buttons a {
+    font-size: 14px;
+  }
+
+
+  /* 5.5 Seconds */
+
+  .product-exhale {
+    padding: 35px 6% 45px;
+  }
+
+  .product-exhale h2 {
+    font-size: 30px;
+  }
+
+
+  /* Guided Experience */
+
+  .product-guided {
+    grid-template-columns: 1fr;
+    padding: 30px 6%;
+    gap: 20px;
+  }
+
+  .product-guided-content {
+    text-align: center;
+  }
+
+  .product-guided-content p {
+    margin: auto;
+  }
+
+  .product-guided-content h2 br {
+    display: none;
+  }
+
+  .product-guided img {
+    height: auto;
+  }
+
+  .product-heading {
+    font-size: 27px;
+    text-align: center;
+  }
+
+  .product-heading::after {
+    display: block;
+    margin: 12px auto 0;
+  }
+
+
+  /* Focus, Calm and Well-being */
+
+  .product-moments {
+    padding: 15px 6% 30px;
+  }
+
+  .product-cards {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .product-card-content {
+    padding: 18px;
+  }
+
+
+  /* Audience */
+
+  .product-audience {
+    margin: 0 5%;
+    padding: 25px 18px;
+    gap: 22px;
+  }
+
+  .product-audience-intro {
+    text-align: center;
+  }
+
+  .product-audience-intro h2 {
+    font-size: 28px;
+  }
+
+  .product-audience-cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .product-audience-card {
+    min-height: auto;
+    padding: 22px;
+  }
+
+  .product-audience-card svg {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 10px;
+  }
+
+  .product-audience-card p {
+    font-size: 14px;
+  }
+
+
+  /* Brand Philosophy */
+
+  .product-philosophy {
+    flex-direction: column;
+    text-align: center;
+    padding: 35px 6% 15px;
+    gap: 18px;
+  }
+
+  .product-philosophy-content {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .product-philosophy-content h2 {
+    font-size: 25px;
+  }
+
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .product-card,
+  .product-audience-card {
+    transition: none;
+  }
+
+  .product-card:hover,
+  .product-audience-card:hover {
+    transform: none;
+  }
+
+}

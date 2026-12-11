@@ -1,14 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
-  <%- include('partials/head') %>
 
-  <body>
-    <%- include('partials/header') %>
+<%- include('partials/head') %>
 
-    <main>
-      <h1><%= title %></h1>
-    </main>
+<link rel="stylesheet" href="/stylesheets/news.css">
 
-    <%- include('partials/footer') %>
-  </body>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<body>
+
+  <%- include('partials/header') %>
+
+  <main class="news-page">
+
+    <!-- Hero Section -->
+
+    <section class="news-hero">
+
+      <div class="news-hero-content">
+
+        <h1>Breathing Better, Together.</h1>
+
+        <p>
+          Mindful breathing for schools, first responders,
+          and healthcare professionals.
+        </p>
+
+        <div class="news-accent"></div>
+
+      </div>
+
+      <div class="news-hero-image">
+
+        <img src="/images/program-school.png"
+             alt="Children participating in a CoBreath activity">
+
+      </div>
+
+    </section>
+
+
+    <!-- Program Categories -->
+
+    <section class="news-programs">
+
+      <article class="program-card education">
+
+        <i data-lucide="graduation-cap"></i>
+
+        <h2>Education</h2>
+
+        <p>
+          Introduce mindful breathing into everyday
+          learning routines.
+        </p>
+
+      </article>
+
+
+      <article class="program-card public-safety">
+
+        <i data-lucide="shield-check"></i>
+
+        <h2>Public Safety</h2>
+
+        <p>
+          Encourage mindful breathing moments
+          throughout demanding workdays.
+        </p>
+
+      </article>
+
+
+      <article class="program-card healthcare">
+
+        <i data-lucide="heart-pulse"></i>
+
+        <h2>Healthcare</h2>
+
+        <p>
+          Bring mindful breathing into the daily
+          routines of healthcare professionals.
+        </p>
+
+      </article>
+
+    </section>
+
+
+    <!-- Latest Updates -->
+
+    <section class="news-updates" id="latest-updates">
+
+      <div class="news-updates-heading">
+
+        <h2>Latest Updates</h2>
+
+        <button class="news-view-all"
+                id="viewAllButton"
+                type="button"
+                aria-expanded="false"
+                aria-controls="newsList">
+
+          View All
+          <i data-lucide="arrow-right"></i>
+
+        </button>
+
+      </div>
+
+<div class="news-list" id="newsList">
+
+  <% posts.forEach((post, index) => { %>
+
+    <a href="/news/<%= post.id %>"
+       class="news-card <%= index >= 2 ? 'extra-news' : '' %>"
+       <%= index >= 2 ? 'hidden' : '' %>>
+
+      <img src="<%= post.image %>"
+           alt="<%= post.title %>"
+           loading="lazy">
+
+      <div class="news-card-content">
+
+        <span class="news-date">
+          <%= post.date %>
+        </span>
+
+        <h3><%= post.title %></h3>
+
+        <p><%= post.category %></p>
+
+      </div>
+
+    </a>
+
+  <% }); %>
+
+</div>
+
+<% if (isPreview) { %>
+  <p class="news-preview-note">
+    Sample content for website preview.
+  </p>
+<% } %>
+
+    </section>
+
+  </main>
+
+
+  <%- include('partials/footer') %>
+
+
+  <script>
+
+    lucide.createIcons();
+
+    const viewAllButton =
+      document.getElementById("viewAllButton");
+
+    const extraNews =
+      document.querySelectorAll(".extra-news");
+
+    let showAll = false;
+
+    if (extraNews.length === 0) {
+      viewAllButton.hidden = true;
+    }
+
+    viewAllButton.addEventListener("click", function () {
+
+      showAll = !showAll;
+
+      extraNews.forEach(function (card) {
+        card.hidden = !showAll;
+      });
+
+      viewAllButton.setAttribute("aria-expanded", showAll);
+
+      viewAllButton.innerHTML = showAll
+        ? 'Show Less <i data-lucide="arrow-up"></i>'
+        : 'View All <i data-lucide="arrow-right"></i>';
+
+      lucide.createIcons();
+
+    });
+
+  </script>
+
+</body>
+
 </html>

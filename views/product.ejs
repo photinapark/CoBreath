@@ -1,14 +1,284 @@
 <!DOCTYPE html>
 <html lang="en">
-  <%- include('partials/head') %>
 
-  <body>
-    <%- include('partials/header') %>
+<%- include('partials/head') %>
 
-    <main>
-      <h1><%= title %></h1>
-    </main>
+<link rel="stylesheet" href="/stylesheets/product.css">
 
-    <%- include('partials/footer') %>
-  </body>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<body>
+
+  <%- include('partials/header') %>
+
+  <main class="product-page">
+
+    <!-- Product Hero -->
+
+    <section class="product-hero">
+
+      <div class="product-hero-content">
+
+        <span class="product-label">OUR PRODUCT</span>
+
+        <h1>CoBreath Heart</h1>
+
+        <h2>Breathe Slower. Breathe Deeper.</h2>
+
+        <p>
+          A thoughtfully designed breathing companion
+          that encourages slower, deeper nasal breathing
+          and longer, more relaxed exhalations.
+        </p>
+
+        <div class="hero-buttons">
+
+          <a href="/news" class="btn-primary">
+            Explore Our Programs
+            <i data-lucide="arrow-right"></i>
+          </a>
+
+          <a href="/contact" class="btn-secondary">
+            Contact Us
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="product-hero-image">
+        <img src="/images/product-hero.png"
+             alt="CoBreath Heart and its packaging">
+      </div>
+
+    </section>
+
+
+    <!-- The Miracle of 5.5 Seconds -->
+
+    <section class="product-exhale">
+
+      <h2>The Miracle of 5.5 Seconds</h2>
+
+      <div class="product-accent"></div>
+
+      <p>
+        Slow down. Breathe deeper. Find your rhythm.
+        <br>
+        Take a moment to reconnect with your breath
+        and bring greater awareness to everyday life.
+      </p>
+
+    </section>
+
+
+    <!-- Guided by Light and Rhythm -->
+
+    <section class="product-guided" id="how-it-works">
+
+      <div class="product-guided-content">
+
+        <h2 class="product-heading">
+          Guided by Light<br>and Rhythm
+        </h2>
+
+        <p>
+          CoBreath transforms breathing practice into
+          a gentle, interactive sensory experience,
+          making mindful breathing more intuitive
+          and engaging.
+        </p>
+
+      </div>
+
+      <img src="/images/guided-light.png"
+           alt="CoBreath Heart glowing in a person's hands"
+           loading="lazy">
+
+    </section>
+
+
+    <!-- Small Moments, Meaningful Changes -->
+
+    <section class="product-moments">
+
+      <h2 class="product-heading">
+        Small Moments, Meaningful Changes
+      </h2>
+
+      <div class="product-cards">
+
+        <article class="product-card">
+
+          <img src="/images/focus.png"
+               alt="Student working at a desk"
+               loading="lazy">
+
+          <div class="product-card-content">
+
+            <i data-lucide="book-open"></i>
+
+            <div>
+              <h3>Focus</h3>
+              <p>
+                A mindful moment before learning
+                or working.
+              </p>
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <article class="product-card">
+
+          <img src="/images/calm.png"
+               alt="Woman enjoying a quiet moment outdoors"
+               loading="lazy">
+
+          <div class="product-card-content">
+
+            <i data-lucide="flower-2"></i>
+
+            <div>
+              <h3>Calm</h3>
+              <p>
+                Take a moment to pause,
+                breathe, and reset.
+              </p>
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <article class="product-card">
+
+          <img src="/images/wellbeing.png"
+               alt="Tea and a journal in a peaceful space"
+               loading="lazy">
+
+          <div class="product-card-content">
+
+            <i data-lucide="leaf"></i>
+
+            <div>
+              <h3>Well-being</h3>
+              <p>
+                Make mindful breathing part
+                of your daily routine.
+              </p>
+            </div>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- Designed for Everyday Life -->
+
+    <section class="product-audience">
+
+      <div class="product-audience-intro">
+
+        <span class="product-label">
+          DESIGNED FOR EVERYDAY LIFE
+        </span>
+
+        <h2>Different Lives.<br>One Breath.</h2>
+
+        <p>
+          Meaningful moments of mindful breathing,
+          wherever life takes you.
+        </p>
+
+      </div>
+
+
+      <div class="product-audience-cards">
+
+        <article class="product-audience-card">
+
+          <i data-lucide="graduation-cap"></i>
+
+          <h3>Students</h3>
+
+          <p>
+            Mindful moments throughout
+            the learning day.
+          </p>
+
+        </article>
+
+
+        <article class="product-audience-card">
+
+          <i data-lucide="shield-check"></i>
+
+          <h3>First Responders</h3>
+
+          <p>
+            A moment to breathe
+            between daily demands.
+          </p>
+
+        </article>
+
+
+        <article class="product-audience-card">
+
+          <i data-lucide="heart-handshake"></i>
+
+          <h3>Wellness</h3>
+
+          <p>
+            A simple addition to
+            everyday wellness routines.
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- Brand Philosophy -->
+
+    <section class="product-philosophy">
+
+      <div class="product-philosophy-icon">
+        <i data-lucide="wind"></i>
+      </div>
+
+      <div class="product-philosophy-content">
+
+        <h2>Designed for Mindful Living.</h2>
+
+        <p>
+          CoBreath brings mindful breathing into everyday
+          life through thoughtful design, simplicity,
+          and an engaging sensory experience.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script>
+    lucide.createIcons();
+  </script>
+
+</body>
+
 </html>

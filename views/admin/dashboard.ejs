@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -28,10 +29,23 @@
         View Website
       </a>
 
-      <a href="/admin">
-        <i data-lucide="log-out"></i>
-        Back to Login
+      <a href="/admin/signup">
+       <i data-lucide="user-plus"></i>
+        Add Admin
       </a>
+
+      <form action="/admin/logout"
+            method="POST"
+            class="admin-logout-form">
+
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+        <button type="submit" class="admin-logout-button">
+          <i data-lucide="log-out"></i>
+          Log Out
+        </button>
+
+      </form>
 
     </nav>
 
@@ -40,11 +54,8 @@
   <main class="admin-dashboard">
 
     <section class="admin-dashboard-intro">
-
       <h1>Manage News & Programs</h1>
-
       <p>Add and manage website updates.</p>
-
     </section>
 
     <!-- Create New Update -->
@@ -54,9 +65,11 @@
       <h2>Create New Update</h2>
 
       <form id="updateForm"
-            method="POST"
-            action="/admin/news"
-            enctype="multipart/form-data">
+      method="POST"
+      action="/admin/news"
+      enctype="multipart/form-data">
+
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
         <div class="admin-form-row">
 
@@ -78,13 +91,12 @@
             <select id="category" name="category" required>
 
               <option value="">Select category</option>
-              <option>Product News</option>
-              <option>Program Update</option>
-              <option>Education</option>
-              <option>Public Safety</option>
-              <option>Healthcare</option>
-              <option>Wellness</option>
-              <option>Community</option>
+
+              <% categories.forEach(category => { %>
+                <option value="<%= category %>">
+                  <%= category %>
+                </option>
+              <% }); %>
 
             </select>
 
@@ -118,49 +130,42 @@
 
         </div>
 
-        <div class="admin-field">
+<div class="admin-field">
 
-          <label for="image">Upload Image</label>
+  <label for="image">Upload Image</label>
 
-          <div class="admin-upload">
+  <div class="admin-upload">
 
-            <i data-lucide="image-plus"></i>
+    <i data-lucide="image-plus"></i>
 
-            <p>Choose an image to upload</p>
+    <p>Choose an image to upload</p>
 
-            <input type="file"
-                   id="image"
-                   name="image"
-                   accept="image/jpeg,image/png">
+    <input type="file"
+           id="image"
+           name="image"
+           accept="image/jpeg,image/png">
 
-            <small>JPG or PNG</small>
+    <small>JPG or PNG — Maximum 5 MB</small>
 
-            <img id="imagePreview"
-                 class="admin-image-preview"
-                 alt="Image preview"
-                 hidden>
+    <img id="imagePreview"
+         class="admin-image-preview"
+         alt="Image preview"
+         hidden>
 
-          </div>
+  </div>
 
-        </div>
-
+</div>
         <div class="admin-form-actions">
 
           <button type="reset" class="admin-secondary-button">
             Clear
           </button>
 
-          <button type="submit"
-                  class="admin-primary-button"
-                  disabled>
+          <button type="submit" class="admin-primary-button">
             Publish Update
           </button>
 
         </div>
-
-        <p class="admin-preview-note">
-          Publishing will be available once the database is connected.
-        </p>
 
       </form>
 
@@ -187,11 +192,28 @@
 
           <tbody>
 
+            <% if (posts.length === 0) { %>
+
+              <tr>
+                <td colspan="4" class="admin-empty-state">
+                  No updates have been published yet.
+                </td>
+              </tr>
+
+            <% } %>
+
             <% posts.forEach(post => { %>
 
               <tr>
 
-                <td><%= post.date %></td>
+                <td>
+                  <%= new Date(post.date).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    timeZone: 'UTC'
+                  }) %>
+                </td>
 
                 <td><%= post.title %></td>
 
@@ -199,17 +221,24 @@
 
                 <td class="admin-table-actions">
 
-                  <button type="button"
-                          class="admin-edit"
-                          disabled>
+                  <a href="/admin/news/<%= post._id %>/edit"
+                     class="admin-edit">
                     Edit
-                  </button>
+                  </a>
 
-                  <button type="button"
-                          class="admin-delete"
-                          disabled>
-                    Delete
-                  </button>
+                  <form action="/admin/news/<%= post._id %>/delete"
+                        method="POST"
+                        class="delete-form">
+
+                    <input type="hidden"
+                           name="_csrf"
+                           value="<%= csrfToken %>">
+
+                    <button type="submit" class="admin-delete">
+                      Delete
+                    </button>
+
+                  </form>
 
                 </td>
 
@@ -229,43 +258,51 @@
 
   <script>
 
-    lucide.createIcons();
-
-    const imageInput = document.getElementById('image');
-    const imagePreview = document.getElementById('imagePreview');
-    const updateForm = document.getElementById('updateForm');
-
-    let previewUrl;
-
-    function clearPreview() {
-      if (previewUrl) {
-        URL.revokeObjectURL(previewUrl);
-        previewUrl = null;
-      }
-
-      imagePreview.removeAttribute('src');
-      imagePreview.hidden = true;
+    if (window.lucide) {
+      lucide.createIcons();
     }
 
-    imageInput.addEventListener('change', function() {
+    document.querySelectorAll('.delete-form').forEach(function(form) {
 
-      clearPreview();
+      form.addEventListener('submit', function(event) {
 
-      const file = this.files[0];
+        if (!confirm('Are you sure you want to delete this update?')) {
+          event.preventDefault();
+        }
 
-      if (file && ['image/jpeg', 'image/png'].includes(file.type)) {
-        previewUrl = URL.createObjectURL(file);
-        imagePreview.src = previewUrl;
-        imagePreview.hidden = false;
-      }
+      });
 
     });
 
-    updateForm.addEventListener('reset', clearPreview);
+    const imageInput = document.getElementById('image');
+const imagePreview = document.getElementById('imagePreview');
 
-    updateForm.addEventListener('submit', function(event) {
-      event.preventDefault();
-    });
+let previewUrl;
+
+function clearPreview() {
+  if (previewUrl) {
+    URL.revokeObjectURL(previewUrl);
+    previewUrl = null;
+  }
+
+  imagePreview.removeAttribute('src');
+  imagePreview.hidden = true;
+}
+
+imageInput.addEventListener('change', function() {
+  clearPreview();
+
+  const file = this.files[0];
+
+  if (file && ['image/jpeg', 'image/png'].includes(file.type)) {
+    previewUrl = URL.createObjectURL(file);
+    imagePreview.src = previewUrl;
+    imagePreview.hidden = false;
+  }
+});
+
+document.getElementById('updateForm')
+  .addEventListener('reset', clearPreview);
 
   </script>
 

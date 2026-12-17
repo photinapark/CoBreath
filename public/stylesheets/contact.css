@@ -396,3 +396,24 @@
   margin-top: 45px;
   margin-bottom: 0;
 }
+
+.contact-success,
+.contact-error {
+  padding: 14px 18px;
+  margin-top: 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.contact-success {
+  color: #26735b;
+  background-color: #edf7f2;
+  border: 1px solid #c5e5d7;
+}
+
+.contact-error {
+  color: #a33a3a;
+  background-color: #fff2f2;
+  border: 1px solid #efcccc;
+}

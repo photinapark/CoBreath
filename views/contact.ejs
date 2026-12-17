@@ -145,10 +145,21 @@
 
         </button>
 
-        <p id="contactStatus"
-           class="contact-status"
-           role="status"
-           aria-live="polite"></p>
+        <% if (success) { %>
+
+          <p class="contact-status contact-success" role="status">
+            <%= success %>
+          </p>
+
+        <% } %>
+
+        <% if (error) { %>
+
+          <p class="contact-status contact-error" role="alert">
+            <%= error %>
+          </p>
+
+        <% } %>
 
       </form>
 
@@ -202,19 +213,6 @@
   <script>
 
     lucide.createIcons();
-
-    // Temporary preview until backend is connected
-
-    const contactForm = document.getElementById('contactForm');
-
-    contactForm.addEventListener('submit', function(event) {
-
-      event.preventDefault();
-
-      document.getElementById('contactStatus').textContent =
-        'Message submission is not available in this preview.';
-
-    });
 
   </script>
 

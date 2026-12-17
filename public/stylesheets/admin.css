@@ -441,3 +441,77 @@
   }
 
 }
+
+.admin-error {
+  color: #b91c1c;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.admin-logout-form {
+  margin: 0;
+  display: inline-flex;
+}
+
+.admin-logout-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.admin-logout-button:hover {
+  opacity: 0.75;
+}
+
+.admin-logout-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.admin-empty-state {
+  text-align: center;
+  color: #64748b;
+  padding: 30px !important;
+}
+
+.delete-form {
+  display: inline-block;
+  margin: 0;
+}
+
+.admin-edit {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-delete {
+  cursor: pointer;
+}
+
+.admin-form-actions a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-success {
+  color: #26735b;
+  background-color: #edf7f2;
+  border: 1px solid #c5e5d7;
+  border-radius: 6px;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.5;
+}

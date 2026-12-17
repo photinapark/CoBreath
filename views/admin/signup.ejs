@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Create Admin Account | CoBreath</title>
+
+  <link rel="stylesheet" href="/stylesheets/admin.css">
+</head>
+
+<body class="admin-login-page">
+
+  <main class="admin-login-card">
+
+    <img
+      src="/images/logo.png"
+      alt="CoBreath"
+      class="admin-logo"
+    >
+
+    <h1>Create Admin Account</h1>
+
+    <p class="admin-subtitle">
+      Add a new administrator to manage the website.
+    </p>
+
+    <form action="/admin/signup" method="POST">
+
+      <input type="hidden"
+             name="_csrf"
+             value="<%= csrfToken %>">
+
+      <% if (error) { %>
+
+        <p class="admin-error" role="alert">
+          <%= error %>
+        </p>
+
+      <% } %>
+
+      <% if (success) { %>
+
+        <p class="admin-success" role="status">
+          <%= success %>
+        </p>
+
+      <% } %>
+
+      <div class="admin-field">
+
+        <label for="username">Username</label>
+
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="Enter username"
+          autocomplete="off"
+          minlength="4"
+          maxlength="30"
+          pattern="[A-Za-z0-9_]{4,30}"
+          required
+        >
+
+      </div>
+
+      <div class="admin-field">
+
+        <label for="password">Password</label>
+
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="At least 12 characters"
+          autocomplete="new-password"
+          minlength="12"
+          maxlength="72"
+          required
+        >
+
+      </div>
+
+      <div class="admin-field">
+
+        <label for="confirmPassword">Confirm Password</label>
+
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          placeholder="Confirm password"
+          autocomplete="new-password"
+          minlength="12"
+          maxlength="72"
+          required
+        >
+
+      </div>
+
+      <button type="submit" class="admin-login-button">
+        Create Account
+      </button>
+
+    </form>
+
+    <a href="/admin/dashboard" class="admin-back">
+      Back to Dashboard
+    </a>
+
+  </main>
+
+</body>
+
+</html>
